@@ -1,0 +1,96 @@
+import type { Metadata, Viewport } from "next";
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import "./globals.css";
+
+const plexSans = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-plex-sans",
+  display: "swap",
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
+  display: "swap",
+});
+
+const siteUrl = "https://anasalaoui.netlify.app";
+const siteTitle = "Anass Harma Alaoui — Cloud Security Engineer";
+const siteDescription =
+  "Portfolio of Anass Harma Alaoui — Cloud Security Engineer and Full-Stack Developer. Microsoft 365, Intune, Entra ID, Zero Trust, and AWS security.";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: { default: siteTitle, template: "%s — Anass Harma Alaoui" },
+  description: siteDescription,
+  applicationName: "Anass Harma Alaoui Portfolio",
+  authors: [{ name: "Anass Harma Alaoui", url: siteUrl }],
+  creator: "Anass Harma Alaoui",
+  category: "technology",
+  keywords: [
+    "Anass Harma Alaoui",
+    "Cloud Security Engineer",
+    "Microsoft Intune",
+    "Entra ID",
+    "Zero Trust",
+    "AWS IAM",
+    "Microsoft 365 security",
+    "Full-Stack Developer",
+    "Morocco",
+  ],
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true },
+  },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Anass Harma Alaoui",
+    title: siteTitle,
+    description: siteDescription,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#0a0c11",
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html
+      lang="en"
+      // The inline script below adds the theme class before hydration.
+      suppressHydrationWarning
+      className={`${plexSans.variable} ${plexMono.variable}`}
+    >
+      <head>
+        <script
+          // Sets the theme class before first paint so there's no flash of
+          // the wrong theme. Reads a saved choice, falling back to the
+          // system preference.
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var s=localStorage.getItem('theme');var t=s==='light'||s==='dark'?s:(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');if(t==='light')document.documentElement.classList.add('light');}catch(e){}})();`,
+          }}
+        />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
+}

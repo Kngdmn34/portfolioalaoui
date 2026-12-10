@@ -1,0 +1,260 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Ink ramp: cool graphite for surfaces, one signal-amber accent.
+   Dark is the default (:root); .light on <html> overrides. */
+:root {
+  color-scheme: dark;
+  --bg: #0a0c11;
+  --bg-deep: #07090d;
+  --panel: #11141b;
+  --surface-1: #171b24;
+  --surface-2: #1d222d;
+  --ink-primary: #eef0f5;
+  --ink-secondary: #a3a9b8;
+  --ink-faint: #8b93a7;
+  --hairline: rgba(238, 240, 245, 0.09);
+  --hairline-strong: rgba(238, 240, 245, 0.18);
+  --accent-rgb: 224 164 88;
+  --accent: #e0a458;
+  --accent-text: #e9bd7c;
+  --accent-ink: #1a1206;
+  --focus: #e0a458;
+  --panel-rgb: 17 20 27;
+  --bg-deep-rgb: 7 9 13;
+  --bubble-cool: 104 138 184;
+  --bubble-a: 0.32;
+  --bubble-b: 0.26;
+  --shadow-window: 0 32px 80px -40px rgba(0, 0, 0, 0.9);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+:root.light {
+  color-scheme: light;
+  --bg: #eef0f4;
+  --bg-deep: #e7eaef;
+  --panel: #fbfbfc;
+  --surface-1: #f1f3f6;
+  --surface-2: #e8ebf0;
+  --ink-primary: #14171f;
+  --ink-secondary: #4a5163;
+  --ink-faint: #6b7285;
+  --hairline: rgba(20, 23, 31, 0.1);
+  --hairline-strong: rgba(20, 23, 31, 0.18);
+  --accent-rgb: 201 137 44;
+  --accent: #c9892c;
+  --accent-text: #8a5a12;
+  --accent-ink: #fff8ec;
+  --focus: #8a5a12;
+  --panel-rgb: 251 251 252;
+  --bg-deep-rgb: 231 234 239;
+  --bubble-cool: 88 118 162;
+  --bubble-a: 0.22;
+  --bubble-b: 0.18;
+  --shadow-window: 0 32px 64px -44px rgba(20, 23, 31, 0.45);
+  --shadow-card: 0 1px 2px rgba(20, 23, 31, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Fixed to one viewport — the page never scrolls, the content pane does. */
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgb(var(--accent-rgb) / 0.28);
+  color: var(--ink-primary);
+}
+
+/* The intro name is the one serif moment in the dossier. */
+.intro-name {
+  font-family: "Times New Roman", Times, serif;
+}
+
+/* Frosted surfaces. The window and its rail are translucent so the bubble
+   field behind them reads through as a soft, blurred tint. */
+.glass-panel {
+  background-color: rgb(var(--panel-rgb) / 0.72);
+  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  backdrop-filter: blur(24px) saturate(135%);
+}
+
+.glass-rail {
+  background-color: rgb(var(--bg-deep-rgb) / 0.52);
+}
+
+@media (max-width: 767px) {
+  .glass-panel {
+    -webkit-backdrop-filter: blur(16px) saturate(130%);
+    backdrop-filter: blur(16px) saturate(130%);
+  }
+}
+
+/* Decorative bubbles: very soft, very slow, each on its own path. */
+@keyframes bubble-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  20% {
+    transform: translate3d(var(--bx1), var(--by1), 0) scale(var(--bs1));
+  }
+  45% {
+    transform: translate3d(var(--bx2), var(--by2), 0) scale(var(--bs2));
+  }
+  70% {
+    transform: translate3d(var(--bx3), var(--by3), 0) scale(1);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.bubble {
+  position: absolute;
+  display: block;
+  border-radius: 9999px;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  animation-name: bubble-drift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@media (max-width: 767px) {
+  .bubble--optional {
+    display: none;
+  }
+}
+
+/* Visible keyboard focus, quiet but unmistakable. */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Thin, unobtrusive scrollbar for the dossier pane. */
+.content-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline-strong) transparent;
+  overscroll-behavior: contain;
+}
+.content-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.content-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.content-scroll::-webkit-scrollbar-thumb {
+  background: var(--hairline-strong);
+  border: 2px solid transparent;
+  background-clip: content-box;
+  border-radius: 999px;
+}
+
+/* Safe-area padding for the mobile tab bar. */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Printed security lines inside the access badge, monochrome and faded. */
+.badge-lines {
+  background-image: repeating-linear-gradient(
+    115deg,
+    var(--hairline) 0 1px,
+    transparent 1px 9px
+  );
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 55%);
+  mask-image: linear-gradient(90deg, transparent, #000 55%);
+}
+
+/* One entrance per tab: a short fade and rise. */
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel {
+  animation: panel-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Theme switch: the incoming palette reveals in a circle from the toggle.
+   The variables are set on <html> for the duration of the transition. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+  animation: none;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+  animation: theme-reveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--theme-x, 50%) var(--theme-y, 50%));
+  }
+  to {
+    clip-path: circle(
+      var(--theme-radius, 150vmax) at var(--theme-x, 50%) var(--theme-y, 50%)
+    );
+  }
+}
+
+/* Fallback for browsers without the View Transitions API. */
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-transition,
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition-property: background-color, border-color, color, fill, stroke,
+      box-shadow;
+    transition-duration: 350ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: 0s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Keep the bubbles still rather than letting the zeroed duration cycle. */
+  .bubble {
+    animation: none !important;
+  }
+}
