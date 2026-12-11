@@ -255,7 +255,7 @@ export const projects = [
     name: "Nofira",
     description:
       "Calm task workspace for home servers — local-first, individual-mode task app with ritual persistence, focus sessions, anti-anxiety overdue handling, and system theme cycling.",
-    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "PostgreSQL"],
+    tags: ["Nginx", "Docker", "PostgreSQL", "Redis", "Node.js", "Load balancing"],
     href: "https://nofira.vercel.app/welcome",
   },
 ];
