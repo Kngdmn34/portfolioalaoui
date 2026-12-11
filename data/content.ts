@@ -245,6 +245,13 @@ export const skillGroups: SkillGroup[] = [
 
 export const projects = [
   {
+    name: "Intune Log Collector",
+    description:
+      "Cross-platform CLI that collects Microsoft Intune endpoint logs — Event Viewer, IME, MDM diagnostics, registry, profiles and journald — then generates a root-cause diagnosis report for policy and app deployment issues.",
+    tags: ["Python", "Intune", "PowerShell", "Windows", "macOS", "Linux"],
+    href: "https://github.com/Kngdmn34/intune-log-collector",
+  },
+  {
     name: "Nofira",
     description:
       "Calm task workspace for home servers — local-first, individual-mode task app with ritual persistence, focus sessions, anti-anxiety overdue handling, and system theme cycling.",
