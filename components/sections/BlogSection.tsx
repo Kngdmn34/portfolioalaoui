@@ -23,12 +23,7 @@ export function BlogSection() {
 
   return (
     <div>
-      <p className="max-w-[62ch] text-[13px] leading-relaxed text-ink-secondary">
-        Notes on security and identity, plus the tech I actually use. Short reads,
-        written between tickets.
-      </p>
-
-      <div className="mt-5 border-y border-hairline">
+      <div className="border-y border-hairline">
         {blogPosts.map((post, index) => {
           const isOpen = open.includes(post.slug);
           const buttonId = `${panelBase}-${index}-button`;
