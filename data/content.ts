@@ -258,27 +258,6 @@ export const projects = [
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "PostgreSQL"],
     href: "https://nofira.vercel.app/welcome",
   },
-  {
-    name: "Nightshift",
-    description:
-      "A focus timer for late-night work sessions, with ambient soundscapes that shift as your session progresses.",
-    tags: ["Next.js", "Web Audio API", "PWA"],
-    href: "#",
-  },
-  {
-    name: "Ledgerly",
-    description:
-      "Expense tracking for freelancers — quick capture, automatic categorisation, and a monthly clarity report.",
-    tags: ["React Native", "Supabase"],
-    href: "#",
-  },
-  {
-    name: "Atlas Notes",
-    description:
-      "A note-taking app that turns your notes into a linked map of ideas as you write, instead of after the fact.",
-    tags: ["TypeScript", "Graph rendering"],
-    href: "#",
-  },
 ];
 
 export const recommendations = [
