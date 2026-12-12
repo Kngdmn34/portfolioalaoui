@@ -24,10 +24,10 @@ export function BlogSection() {
   return (
     <div>
       <div className="border-y border-hairline">
-        {blogPosts.map((post, index) => {
+        {blogPosts.map((post) => {
           const isOpen = open.includes(post.slug);
-          const buttonId = `${panelBase}-${index}-button`;
-          const panelId = `${panelBase}-${index}-panel`;
+          const buttonId = `${panelBase}-${post.slug}-button`;
+          const panelId = `${panelBase}-${post.slug}-panel`;
 
           return (
             <article
@@ -43,29 +43,8 @@ export function BlogSection() {
                   onClick={() => togglePost(post.slug)}
                   className="flex w-full items-start gap-3 py-4 text-left"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="w-6 shrink-0 pt-0.5 font-mono text-[11px] tabular-nums text-ink-faint"
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-
                   <span className="min-w-0 flex-1">
-                    <span className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-ink-faint">
-                      {index === 0 && (
-                        <>
-                          <span className="text-accent-text">Latest</span>
-                          <span aria-hidden="true">·</span>
-                        </>
-                      )}
-                      <time dateTime={post.dateTime}>{post.date}</time>
-                      <span aria-hidden="true">·</span>
-                      <span>{post.topic}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{post.readingTime}</span>
-                    </span>
-
-                    <span className="mt-1.5 block text-[15px] font-medium leading-snug text-ink-primary">
+                    <span className="block text-[15px] font-medium leading-snug text-ink-primary">
                       {post.title}
                     </span>
                   </span>
@@ -83,7 +62,7 @@ export function BlogSection() {
                 role="region"
                 aria-labelledby={buttonId}
                 hidden={!isOpen}
-                className="pb-4 pl-9 pr-7"
+                className="pb-4 pr-7"
               >
                 <div className="max-w-[68ch] space-y-2.5 border-t border-hairline pt-3">
                   {post.paragraphs.map((paragraph) => (
