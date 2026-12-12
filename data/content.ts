@@ -242,7 +242,15 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
-export const projects = [
+export type Project = {
+  name: string;
+  description: string;
+  tags: string[];
+  href: string;
+  logo?: string;
+};
+
+export const projects: Project[] = [
   {
     name: "Intune Log Collector",
     description:
@@ -251,11 +259,12 @@ export const projects = [
     href: "https://github.com/Kngdmn34/intune-log-collector",
   },
   {
-    name: "Nofira",
+    name: "Cove",
     description:
-      "Calm task workspace for home servers — local-first, individual-mode task app with ritual persistence, focus sessions, anti-anxiety overdue handling, and system theme cycling.",
-    tags: ["Nginx", "Docker", "PostgreSQL", "Redis", "Node.js", "Load balancing"],
-    href: "https://nofira.vercel.app/welcome",
+      "Calm, local-first task workspace — capture in plain words, see what is due today, and focus on one thing at a time. Guest mode runs entirely in the browser; the full Next.js, Node.js, and PostgreSQL stack ships with Docker behind Nginx.",
+    tags: ["Next.js", "Node.js", "PostgreSQL", "Docker", "Nginx", "AWS"],
+    href: "https://cove-workspace.vercel.app/welcome",
+    logo: "/projects/cove-logo.svg",
   },
 ];
 

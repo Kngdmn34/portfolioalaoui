@@ -25,13 +25,35 @@ export function ProjectsSection() {
                     href={project.href}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="group inline-flex items-center gap-1.5 text-[14px] font-medium leading-tight text-ink-primary transition-colors duration-150 hover:text-accent-text"
+                    className="group inline-flex items-center gap-2 text-[14px] font-medium leading-tight text-ink-primary transition-colors duration-150 hover:text-accent-text"
                   >
+                    {project.logo ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={project.logo}
+                        alt=""
+                        aria-hidden
+                        width={20}
+                        height={20}
+                        className="h-5 w-5 rounded-[6px] border border-hairline"
+                      />
+                    ) : null}
                     {project.name}
                     <ArrowUpRightIcon className="h-4 w-4 text-ink-faint transition-colors duration-150 group-hover:text-accent-text" />
                   </a>
                 ) : (
-                  <h2 className="text-[14px] font-medium leading-tight text-ink-primary">
+                  <h2 className="inline-flex items-center gap-2 text-[14px] font-medium leading-tight text-ink-primary">
+                    {project.logo ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={project.logo}
+                        alt=""
+                        aria-hidden
+                        width={20}
+                        height={20}
+                        className="h-5 w-5 rounded-[6px] border border-hairline"
+                      />
+                    ) : null}
                     {project.name}
                   </h2>
                 )}
