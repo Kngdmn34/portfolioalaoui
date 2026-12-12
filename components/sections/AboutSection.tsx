@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { education, profile } from "@/data/content";
+import { profile } from "@/data/content";
 import {
   ArrowUpRightIcon,
   CheckIcon,
@@ -161,24 +161,6 @@ export function AboutSection() {
           </ul>
         </section>
 
-        <section aria-labelledby="education-heading">
-          <h2 id="education-heading" className="text-[13px] font-medium text-ink-primary">
-            Education
-          </h2>
-          <ul className="mt-3 border-t border-hairline">
-            {education.map((item) => (
-              <li
-                key={item.degree}
-                className="grid grid-cols-[92px_1fr] gap-3 border-b border-hairline py-2"
-              >
-                <span className="font-mono text-[11px] leading-5 text-ink-faint">
-                  {item.period}
-                </span>
-                <span className="text-[13px] leading-5 text-ink-secondary">{item.degree}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
       </div>
     </div>
   );

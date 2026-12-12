@@ -6,11 +6,10 @@ export const profile = {
   location: "Based in Morocco",
   // Set to an empty string to hide the status line in the About badge.
   availability: "Open to new opportunities",
-  bio: "Cloud Security Engineer and Full-Stack Developer with a proven track record across enterprise IT, cybersecurity, and web development. Specialises in Microsoft 365, Intune, Entra ID, and Zero Trust architecture, with hands-on expertise in AWS IAM, EC2, VPC, and cloud-native security. Experienced in backend telemetry analysis using KQL and Cosmos DB. Multilingual communicator with strong client-service background.",
+  bio: "Cloud Security Engineer focused on Microsoft 365, Intune, Entra ID, and Zero Trust. I build secure cloud environments and ship practical tools that make operations simpler.",
   links: [
     { label: "Email", href: "mailto:anassdrake@gmail.com", display: "anassdrake@gmail.com", icon: "mail" },
     { label: "Phone", href: "tel:+212696587335", display: "+212 696 587 335", icon: "phone" },
-    { label: "Portfolio", href: "https://anasalaoui.netlify.app", display: "anasalaoui.netlify.app", icon: "web" },
     { label: "GitHub", href: "https://github.com/kngdmn34", display: "github.com/kngdmn34", icon: "github" },
     { label: "LinkedIn", href: "https://linkedin.com/in/harmaalaouianass", display: "linkedin.com/in/harmaalaouianass", icon: "linkedin" },
   ] as { label: string; href: string; display: string; icon: LinkIcon }[],

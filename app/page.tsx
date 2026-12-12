@@ -100,7 +100,6 @@ export default function Home() {
               {profile.location}
             </p>
             <div className="mt-3 flex items-center justify-between gap-3">
-              <span className="font-mono text-[11px] text-ink-faint">Dossier 2026</span>
               <ThemeToggle />
             </div>
           </div>
