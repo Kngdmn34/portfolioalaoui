@@ -16,7 +16,7 @@ const plexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
-const siteUrl = "https://anasalaoui.netlify.app";
+const siteUrl = "https://alaouianass.netlify.app";
 const siteTitle = "Anass Harma Alaoui — Cloud Security Engineer";
 const siteDescription =
   "Portfolio of Anass Harma Alaoui, Cloud Security Engineer focused on Microsoft 365, Intune, Entra ID, Zero Trust, and AWS security.";

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { blogPosts } from "@/data/posts";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
-const siteUrl = "https://anasalaoui.netlify.app";
+const siteUrl = "https://alaouianass.netlify.app";
 
 type Props = { params: { slug: string } };
 
