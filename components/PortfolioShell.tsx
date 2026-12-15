@@ -72,22 +72,8 @@ export function PortfolioShell({ name, role, location, panels }: Props) {
       </div>
 
       <div className="glass-panel relative z-10 flex h-[min(920px,calc(100dvh-1.5rem))] w-full max-w-[1460px] flex-col overflow-hidden rounded-panel sm:h-[min(920px,calc(100dvh-3rem))]">
-        <header className="grid grid-cols-[auto_1fr_auto] items-center gap-3 border-b border-hairline px-4 py-2.5 sm:gap-5 sm:px-6">
-          <div className="flex items-center gap-2.5">
-            <span
-              aria-hidden="true"
-              className="relative grid h-7 w-7 place-items-center font-mono text-[10px] tracking-[0.08em] text-ink-primary"
-            >
-              <span className="absolute left-0 top-0 h-2 w-2 border-l border-t border-accent/80" />
-              <span className="absolute bottom-0 right-0 h-2 w-2 border-b border-r border-hairline-strong" />
-              AH
-            </span>
-            <span className="hidden font-mono text-[11px] tracking-[0.04em] text-ink-faint sm:block">
-              Dossier
-            </span>
-          </div>
-
-          <div className="hidden min-w-0 text-center md:block">
+        <header className="flex items-center justify-between gap-3 border-b border-hairline px-4 py-2.5 sm:px-6">
+          <div className="min-w-0">
             <p className="text-[14px] font-medium tracking-[-0.01em] text-ink-primary">
               {name}
             </p>
@@ -96,7 +82,7 @@ export function PortfolioShell({ name, role, location, panels }: Props) {
             </p>
           </div>
 
-          <div className="flex items-center justify-self-end gap-3">
+          <div className="flex items-center gap-3">
             <p className="hidden items-center gap-1.5 font-mono text-[11px] text-ink-faint lg:flex">
               <MapPinIcon className="h-4 w-4 text-ink-faint" />
               {location}
