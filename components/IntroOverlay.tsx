@@ -11,38 +11,24 @@ import {
 } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { profile, recommendations } from "@/data/content";
-import {
-  ChevronDownIcon,
-  CloudIcon,
-  CodeIcon,
-  LayersIcon,
-  SupportIcon,
-  TerminalIcon,
-} from "./icons";
+import { ChevronDownIcon } from "./icons";
 
-const keySkills = [
-  { label: "Azure / Intune", Icon: CloudIcon },
-  { label: "Cloud security", Icon: LayersIcon },
-  { label: "Linux", Icon: TerminalIcon },
-  { label: "Automation", Icon: CodeIcon },
-  { label: "Support", Icon: SupportIcon },
-];
-
-/** Each state holds for this long before the next one appears. The second
-    reference lingers much longer than the first. */
-type Phase = "name" | "first" | "second";
+/** Each state holds for this long before the next one appears. */
+type Phase = "name" | "first" | "second" | "skills";
 
 const HOLD_MS: Record<Phase, number> = {
   name: 5000,
   first: 15000,
   second: 15000,
+  skills: 8000,
 };
 
-/** The two references alternate forever once the name has had its turn. */
+/** Name once, then recommendations and a skills snapshot loop. */
 const NEXT_PHASE: Record<Phase, Phase> = {
   name: "first",
   first: "second",
-  second: "first",
+  second: "skills",
+  skills: "first",
 };
 
 /**
@@ -96,6 +82,64 @@ function FadeQuote({ text, reduced }: { text: string; reduced: boolean }) {
     </motion.blockquote>
   );
 }
+
+const keyTools = [
+  {
+    label: "Intune",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+        <rect x="7" y="3" width="10" height="14" rx="2" />
+        <path d="M10 17h4" strokeLinecap="round" />
+        <path d="M4 8.5c-1 .9-1.5 2-1.5 3.5s.5 2.6 1.5 3.5M20 8.5c1 .9 1.5 2 1.5 3.5s-.5 2.6-1.5 3.5" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
+    label: "Entra ID",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+        <path d="M12 3 19 6v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z" />
+        <path d="M9.25 12.25 11 14l3.75-4.25" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
+  },
+  {
+    label: "Microsoft 365",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M3 5.5 13 3v18L3 18.5v-13Z" opacity=".9" />
+        <path d="M14 6h5a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-5V6Z" opacity=".55" />
+      </svg>
+    ),
+  },
+  {
+    label: "AWS",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+        <path d="M7.5 16.5h8.2a3.3 3.3 0 0 0 .3-6.6A4.8 4.8 0 0 0 6.8 8.5a3.2 3.2 0 0 0 .7 8Z" strokeLinejoin="round" />
+        <path d="M7 19c2 .9 4 .9 5 .9 2.8 0 4.8-.6 6.5-1.8" strokeLinecap="round" />
+        <path d="m17 16.8 1.8 1.3L19 20" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
+  },
+  {
+    label: "GitHub Actions",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="m10 9 5 3-5 3V9Z" fill="currentColor" stroke="none" />
+      </svg>
+    ),
+  },
+  {
+    label: "Terraform",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M8.3 5.2 14 8.5v6.6l-5.7-3.3V5.2Zm6.4 3.3v6.6l5.7-3.3V5.2l-5.7 3.3ZM2 1.9l5.7 3.3v6.6L2 8.5V1.9Zm6.3 13.5 5.7 3.3v6.6l-5.7-3.3v-6.6Z" />
+      </svg>
+    ),
+  },
+];
 
 /**
  * Full-page intro. It never leaves on its own: the visitor scrolls down or
@@ -307,6 +351,49 @@ export function IntroOverlay() {
                     <div aria-hidden="true" className="mx-auto mt-5 h-px w-10 bg-accent" />
                   </motion.div>
                 </motion.div>
+              ) : phase === "skills" ? (
+                <motion.div key="skills" {...swap} className="flex flex-col items-center">
+                  <p className="font-mono text-[11px] text-ink-faint">Core tools</p>
+                  <motion.ul
+                    className="mt-8 flex flex-wrap items-center justify-center gap-5 sm:gap-7"
+                    aria-label="Core tools"
+                    initial={reducedMotion ? false : "hidden"}
+                    animate="show"
+                    variants={{
+                      hidden: {},
+                      show: {
+                        transition: {
+                          staggerChildren: reducedMotion ? 0 : 0.09,
+                          delayChildren: reducedMotion ? 0 : 0.12,
+                        },
+                      },
+                    }}
+                  >
+                    {keyTools.map((tool) => (
+                      <motion.li
+                        key={tool.label}
+                        variants={{
+                          hidden: { opacity: 0, y: 14, scale: 0.92 },
+                          show: {
+                            opacity: 1,
+                            y: 0,
+                            scale: 1,
+                            transition: { duration: reducedMotion ? 0 : 0.4, ease: "easeOut" },
+                          },
+                        }}
+                        className="flex flex-col items-center gap-2"
+                      >
+                        <span className="grid h-12 w-12 place-items-center rounded-card border border-hairline bg-surface text-ink-secondary sm:h-14 sm:w-14">
+                          <span className="h-6 w-6 sm:h-7 sm:w-7">{tool.icon}</span>
+                        </span>
+                        <span className="font-mono text-[10px] tracking-[0.03em] text-ink-faint">
+                          {tool.label}
+                        </span>
+                      </motion.li>
+                    ))}
+                  </motion.ul>
+                  <div aria-hidden="true" className="mx-auto mt-8 h-px w-10 bg-accent" />
+                </motion.div>
               ) : (
                 <motion.div key={phase} {...swap}>
                   <p className="font-mono text-[11px] text-ink-faint">Recommendation</p>
@@ -329,41 +416,6 @@ export function IntroOverlay() {
                     />
                   ) : null}
                   <p className="mt-2 text-[12px] text-ink-faint">{recommendation?.role}</p>
-
-                  <motion.ul
-                    className="mt-6 flex flex-wrap items-center justify-center gap-2"
-                    aria-label="Key skills"
-                    initial={reducedMotion ? false : "hidden"}
-                    animate="show"
-                    variants={{
-                      hidden: {},
-                      show: {
-                        transition: {
-                          staggerChildren: reducedMotion ? 0 : 0.08,
-                          delayChildren: reducedMotion ? 0 : 0.35,
-                        },
-                      },
-                    }}
-                  >
-                    {keySkills.map(({ label, Icon }) => (
-                      <motion.li
-                        key={label}
-                        variants={{
-                          hidden: { opacity: 0, y: 8, scale: 0.96 },
-                          show: {
-                            opacity: 1,
-                            y: 0,
-                            scale: 1,
-                            transition: { duration: reducedMotion ? 0 : 0.35, ease: "easeOut" },
-                          },
-                        }}
-                        className="inline-flex items-center gap-1.5 rounded-[4px] border border-hairline bg-surface px-2.5 py-1.5 text-[11px] text-ink-secondary"
-                      >
-                        <Icon className="h-3.5 w-3.5 text-accent-text" aria-hidden="true" />
-                        <span>{label}</span>
-                      </motion.li>
-                    ))}
-                  </motion.ul>
                 </motion.div>
               )}
             </AnimatePresence>
