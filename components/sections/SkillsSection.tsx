@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { languages, skillGroups } from "@/data/content";
+import { skillGroups } from "@/data/content";
 import {
   ChevronDownIcon,
   CloudIcon,
@@ -21,8 +21,8 @@ const groupIcons = {
 
 export function SkillsSection() {
   const panelBase = useId();
-  const firstCategory = skillGroups[0]?.category;
-  const [open, setOpen] = useState<string[]>(firstCategory ? [firstCategory] : []);
+  // Every group starts collapsed; the visitor opens what they want to read.
+  const [open, setOpen] = useState<string[]>([]);
 
   const allOpen = open.length === skillGroups.length;
 
@@ -80,61 +80,47 @@ export function SkillsSection() {
                   </span>
 
                   <ChevronDownIcon
-                    className={`mt-0.5 h-4 w-4 shrink-0 text-ink-faint transition-transform duration-150 ${
+                    className={`mt-0.5 h-4 w-4 shrink-0 text-ink-faint transition-transform duration-200 ${
                       isOpen ? "rotate-180" : ""
                     }`}
                   />
                 </button>
               </h2>
 
-              <div
-                id={panelId}
-                role="region"
-                aria-labelledby={buttonId}
-                hidden={!isOpen}
-                className="pb-4 pl-7"
-              >
-                <div className="space-y-4 border-t border-hairline pt-3">
-                  {group.subgroups.map((subgroup) => (
-                    <div key={subgroup.name}>
-                      <h3 className="text-[12px] font-medium text-ink-secondary">
-                        {subgroup.name}
-                      </h3>
-                      {subgroup.note && (
-                        <p className="mt-0.5 text-[12px] leading-relaxed text-ink-faint">
-                          {subgroup.note}
-                        </p>
-                      )}
-                      <ul className="mt-2 flex flex-wrap gap-1.5">
-                        {subgroup.items.map((item) => (
-                          <li key={item}>
-                            <span className="inline-block rounded-[4px] border border-hairline bg-surface px-2 py-[3px] text-[12px] leading-tight text-ink-secondary transition-colors duration-150 hover:border-hairline-strong hover:text-ink-primary">
-                              {item}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
+              <div className="disclosure" data-open={isOpen ? "true" : "false"}>
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={buttonId}
+                >
+                  <div className="space-y-4 border-t border-hairline pb-4 pl-7 pt-3">
+                    {group.subgroups.map((subgroup) => (
+                      <div key={subgroup.name}>
+                        <h3 className="text-[12px] font-medium text-ink-secondary">
+                          {subgroup.name}
+                        </h3>
+                        {subgroup.note && (
+                          <p className="mt-0.5 text-[12px] leading-relaxed text-ink-faint">
+                            {subgroup.note}
+                          </p>
+                        )}
+                        <ul className="mt-2 flex flex-wrap gap-1.5">
+                          {subgroup.items.map((item) => (
+                            <li key={item}>
+                              <span className="inline-block rounded-[4px] border border-hairline bg-surface px-2 py-[3px] text-[12px] leading-tight text-ink-secondary transition-colors duration-150 hover:border-hairline-strong hover:text-ink-primary">
+                                {item}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
           );
         })}
-      </div>
-
-      <div className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-2 border-t border-hairline pt-4">
-        <h2 className="text-[13px] font-medium text-ink-primary">Languages</h2>
-        <div className="flex flex-wrap gap-1.5">
-          {languages.map((lang) => (
-            <span
-              key={lang}
-              className="inline-block rounded-[4px] border border-hairline bg-surface px-2 py-[3px] text-[12px] leading-tight text-ink-secondary"
-            >
-              {lang}
-            </span>
-          ))}
-        </div>
       </div>
     </div>
   );

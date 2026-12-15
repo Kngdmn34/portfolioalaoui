@@ -1,11 +1,7 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-import { profile } from "@/data/content";
+import { certifications, profile } from "@/data/content";
+import { CopyEmailButton } from "@/components/CopyEmailButton";
 import {
   ArrowUpRightIcon,
-  CheckIcon,
-  CopyIcon,
   GlobeIcon,
   GithubIcon,
   LinkedinIcon,
@@ -20,49 +16,6 @@ const linkIcons = {
   github: GithubIcon,
   linkedin: LinkedinIcon,
 };
-
-function CopyEmailButton({ email }: { email: string }) {
-  const [copied, setCopied] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (timer.current) clearTimeout(timer.current);
-    };
-  }, []);
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(email);
-      setCopied(true);
-      if (timer.current) clearTimeout(timer.current);
-      timer.current = setTimeout(() => setCopied(false), 1800);
-    } catch {
-      // Clipboard blocked — the mailto link next to this button still works.
-    }
-  };
-
-  return (
-    <>
-      <button
-        type="button"
-        onClick={copy}
-        aria-label={copied ? "Email address copied" : "Copy email address"}
-        title={copied ? "Copied" : "Copy email address"}
-        className="grid h-7 w-7 shrink-0 place-items-center rounded-control border border-hairline text-ink-faint transition-colors duration-150 hover:border-hairline-strong hover:text-ink-primary"
-      >
-        {copied ? (
-          <CheckIcon className="h-4 w-4 text-accent-text" />
-        ) : (
-          <CopyIcon className="h-4 w-4" />
-        )}
-      </button>
-      <span role="status" className="sr-only">
-        {copied ? "Email address copied to clipboard" : ""}
-      </span>
-    </>
-  );
-}
 
 export function AboutSection() {
   const email = profile.links.find((link) => link.icon === "mail")?.href.replace("mailto:", "") ?? "";
@@ -106,6 +59,12 @@ export function AboutSection() {
                   Intune · Entra ID · AWS
                 </dd>
               </div>
+              <div className="grid grid-cols-[52px_1fr] gap-3">
+                <dt className="font-mono text-[11px] leading-5 text-ink-faint">Breadth</dt>
+                <dd className="font-mono text-[11px] leading-5 text-ink-secondary">
+                  Cloud · DevOps · Automation
+                </dd>
+              </div>
               {profile.availability && (
                 <div className="grid grid-cols-[52px_1fr] gap-3">
                   <dt className="font-mono text-[11px] leading-5 text-ink-faint">Status</dt>
@@ -138,7 +97,7 @@ export function AboutSection() {
               return (
                 <li
                   key={link.label}
-                  className="flex items-center gap-2 border-b border-hairline py-2"
+                  className="flex min-h-[44px] items-center gap-2 border-b border-hairline py-1.5"
                 >
                   <span className="w-[64px] shrink-0 font-mono text-[11px] text-ink-faint">
                     {link.label}
@@ -146,7 +105,7 @@ export function AboutSection() {
                   <a
                     href={link.href}
                     {...(external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
-                    className="group flex min-w-0 flex-1 items-center gap-2 text-[13px] text-ink-secondary transition-colors duration-150 hover:text-ink-primary"
+                    className="group flex min-h-[44px] min-w-0 flex-1 items-center gap-2 py-1 text-[13px] text-ink-secondary transition-colors duration-150 hover:text-ink-primary"
                   >
                     <Icon className="h-4 w-4 shrink-0 text-ink-faint" />
                     <span className="truncate">{link.display}</span>
@@ -161,6 +120,36 @@ export function AboutSection() {
           </ul>
         </section>
 
+        {certifications.length > 0 && (
+          <section aria-labelledby="certifications-heading">
+            <h2
+              id="certifications-heading"
+              className="text-[13px] font-medium text-ink-primary"
+            >
+              Certifications
+            </h2>
+            <ul className="mt-3 border-t border-hairline">
+              {certifications.map((certification) => (
+                <li
+                  key={certification.code}
+                  className="flex gap-3 border-b border-hairline py-2"
+                >
+                  <span className="w-[64px] shrink-0 pt-px font-mono text-[11px] leading-relaxed text-ink-faint">
+                    {certification.code}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[13px] leading-relaxed text-ink-secondary">
+                      {certification.title}
+                    </p>
+                    <p className="font-mono text-[11px] leading-relaxed text-ink-faint">
+                      {certification.issuer} · {certification.status}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
     </div>
   );

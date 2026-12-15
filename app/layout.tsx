@@ -19,7 +19,7 @@ const plexMono = IBM_Plex_Mono({
 const siteUrl = "https://anasalaoui.netlify.app";
 const siteTitle = "Anass Harma Alaoui — Cloud Security Engineer";
 const siteDescription =
-  "Portfolio of Anass Harma Alaoui — Cloud Security Engineer and Full-Stack Developer. Microsoft 365, Intune, Entra ID, Zero Trust, and AWS security.";
+  "Portfolio of Anass Harma Alaoui, Cloud Security Engineer focused on Microsoft 365, Intune, Entra ID, Zero Trust, and AWS security.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -53,11 +53,21 @@ export const metadata: Metadata = {
     title: siteTitle,
     description: siteDescription,
     locale: "en_US",
+    images: [
+      {
+        url: `${siteUrl}/og.png`,
+        width: 1200,
+        height: 630,
+        alt: "Anass Harma Alaoui — Cloud Security Engineer",
+        type: "image/png",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
+    images: [`${siteUrl}/og.png`],
   },
 };
 
@@ -87,6 +97,31 @@ export default function RootLayout({
           // system preference.
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var s=localStorage.getItem('theme');var t=s==='light'||s==='dark'?s:(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');if(t==='light')document.documentElement.classList.add('light');}catch(e){}})();`,
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: "Anass Harma Alaoui",
+              url: siteUrl,
+              jobTitle: "Cloud Security Engineer",
+              description: siteDescription,
+              email: "mailto:anassdrake@gmail.com",
+              sameAs: [
+                "https://github.com/kngdmn34",
+                "https://linkedin.com/in/harmaalaouianass",
+              ],
+              knowsAbout: [
+                "Microsoft 365",
+                "Microsoft Intune",
+                "Microsoft Entra ID",
+                "Zero Trust",
+                "AWS Security",
+              ],
+            }),
           }}
         />
       </head>

@@ -28,21 +28,40 @@ export function ExperienceSection() {
               <p className="mt-1.5 max-w-[68ch] text-[13px] leading-relaxed text-ink-secondary">
                 {item.summary}
               </p>
-              {item.highlights && item.highlights.length > 0 && (
-                <ul className="mt-2.5 space-y-1.5">
-                  {item.highlights.map((point) => (
-                    <li
-                      key={point}
-                      className="flex gap-2 text-[13px] leading-relaxed text-ink-secondary"
+              {item.areas ? (
+                <dl className="mt-3 space-y-2">
+                  {item.areas.map((area) => (
+                    <div
+                      key={area.label}
+                      className="grid grid-cols-[72px_1fr] gap-x-3 sm:grid-cols-[86px_1fr]"
                     >
-                      <span
-                        aria-hidden="true"
-                        className="mt-2.5 h-px w-2.5 shrink-0 bg-ink-faint"
-                      />
-                      {point}
-                    </li>
+                      <dt className="pt-px font-mono text-[11px] leading-relaxed text-ink-faint">
+                        {area.label}
+                      </dt>
+                      <dd className="text-[13px] leading-relaxed text-ink-secondary">
+                        {area.detail}
+                      </dd>
+                    </div>
                   ))}
-                </ul>
+                </dl>
+              ) : (
+                item.highlights &&
+                item.highlights.length > 0 && (
+                  <ul className="mt-2.5 space-y-1.5">
+                    {item.highlights.map((point) => (
+                      <li
+                        key={point}
+                        className="flex gap-2 text-[13px] leading-relaxed text-ink-secondary"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="mt-2.5 h-px w-2.5 shrink-0 bg-ink-faint"
+                        />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                )
               )}
             </div>
           </li>

@@ -124,7 +124,7 @@ function bubbleStyle(bubble: Bubble): CSSProperties {
 }
 
 /**
- * Decorative backdrop: a handful of very soft, slowly drifting ink-and-amber
+ * Decorative backdrop: a handful of very soft, slowly drifting ink-and-emerald
  * bubbles behind the dossier. Purely presentational, so it stays out of the
  * accessibility tree and never intercepts pointer input. Motion is CSS-only and
  * disabled under `prefers-reduced-motion`.
