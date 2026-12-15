@@ -93,12 +93,9 @@ export function PortfolioShell({ name, role, location, panels }: Props) {
 
         <div className="flex min-h-0 flex-1">
           <aside className="hidden w-[240px] shrink-0 flex-col border-r border-hairline md:flex">
-            <div className="px-6 pb-4 pt-6">
-              <p className="font-mono text-[10px] tracking-[0.06em] text-ink-faint">
-                Sections
-              </p>
+            <div className="pt-4">
+              <DesktopTabNav active={active} onChange={selectTab} />
             </div>
-            <DesktopTabNav active={active} onChange={selectTab} />
           </aside>
 
           <section className="flex min-w-0 min-h-0 flex-1 flex-col">

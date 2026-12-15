@@ -11,7 +11,22 @@ import {
 } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { profile, recommendations } from "@/data/content";
-import { ChevronDownIcon } from "./icons";
+import {
+  ChevronDownIcon,
+  CloudIcon,
+  CodeIcon,
+  LayersIcon,
+  SupportIcon,
+  TerminalIcon,
+} from "./icons";
+
+const keySkills = [
+  { label: "Azure / Intune", Icon: CloudIcon },
+  { label: "Cloud security", Icon: LayersIcon },
+  { label: "Linux", Icon: TerminalIcon },
+  { label: "Automation", Icon: CodeIcon },
+  { label: "Support", Icon: SupportIcon },
+];
 
 /** Each state holds for this long before the next one appears. The second
     reference lingers much longer than the first. */
@@ -314,6 +329,41 @@ export function IntroOverlay() {
                     />
                   ) : null}
                   <p className="mt-2 text-[12px] text-ink-faint">{recommendation?.role}</p>
+
+                  <motion.ul
+                    className="mt-6 flex flex-wrap items-center justify-center gap-2"
+                    aria-label="Key skills"
+                    initial={reducedMotion ? false : "hidden"}
+                    animate="show"
+                    variants={{
+                      hidden: {},
+                      show: {
+                        transition: {
+                          staggerChildren: reducedMotion ? 0 : 0.08,
+                          delayChildren: reducedMotion ? 0 : 0.35,
+                        },
+                      },
+                    }}
+                  >
+                    {keySkills.map(({ label, Icon }) => (
+                      <motion.li
+                        key={label}
+                        variants={{
+                          hidden: { opacity: 0, y: 8, scale: 0.96 },
+                          show: {
+                            opacity: 1,
+                            y: 0,
+                            scale: 1,
+                            transition: { duration: reducedMotion ? 0 : 0.35, ease: "easeOut" },
+                          },
+                        }}
+                        className="inline-flex items-center gap-1.5 rounded-[4px] border border-hairline bg-surface px-2.5 py-1.5 text-[11px] text-ink-secondary"
+                      >
+                        <Icon className="h-3.5 w-3.5 text-accent-text" aria-hidden="true" />
+                        <span>{label}</span>
+                      </motion.li>
+                    ))}
+                  </motion.ul>
                 </motion.div>
               )}
             </AnimatePresence>
