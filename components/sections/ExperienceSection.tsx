@@ -1,6 +1,11 @@
-import { experience } from "@/data/content";
+"use client";
+
+import { useContent, useUi } from "@/data/i18n";
 
 export function ExperienceSection() {
+  const { experience } = useContent();
+  const t = useUi().experience;
+
   return (
     <ol className="border-y border-hairline">
       {experience.map((item) => {
@@ -16,7 +21,7 @@ export function ExperienceSection() {
               {isCurrent && (
                 <p className="mt-1 flex items-center gap-1.5 text-[11px] text-ink-faint">
                   <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
-                  Current
+                  {t.current}
                 </p>
               )}
             </div>

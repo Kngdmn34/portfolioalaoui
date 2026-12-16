@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, type KeyboardEvent, type MutableRefObject } from "react";
+import { useUi } from "@/data/i18n";
 import {
   AboutIcon,
   BlogIcon,
@@ -85,17 +86,19 @@ export function DesktopTabNav({
 }) {
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
   const onKeyDown = tabKeyHandler(active, onChange, refs);
+  const t = useUi();
 
   return (
     <div
       role="tablist"
-      aria-label="Sections"
+      aria-label={t.sectionsAria}
       aria-orientation="vertical"
       onKeyDown={onKeyDown}
       className="flex flex-col gap-0.5"
     >
-      {TABS.map(({ id, label, Icon }, index) => {
+      {TABS.map(({ id, Icon }, index) => {
         const isActive = id === active;
+        const label = t.tabs[id];
         return (
           <button
             key={id}
@@ -150,16 +153,19 @@ export function MobileTabBar({
 }) {
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
   const onKeyDown = tabKeyHandler(active, onChange, refs);
+  const t = useUi();
 
   return (
     <nav
       role="tablist"
-      aria-label="Sections"
+      aria-label={t.sectionsAria}
       onKeyDown={onKeyDown}
       className="glass-panel safe-bottom fixed inset-x-0 bottom-0 z-20 flex border-t border-hairline md:hidden"
     >
-      {TABS.map(({ id, label, short, Icon }, index) => {
+      {TABS.map(({ id, Icon }, index) => {
         const isActive = id === active;
+        const label = t.tabs[id];
+        const short = t.tabShort[id];
         return (
           <button
             key={id}

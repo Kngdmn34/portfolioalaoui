@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Ink ramp: cool graphite for surfaces, one signal-emerald accent.
+/* Ink ramp: cool graphite for surfaces, one signal-gold accent.
    Dark is the default (:root); .light on <html> overrides. */
 :root {
   color-scheme: dark;
@@ -16,11 +16,11 @@
   --ink-faint: #8b93a7;
   --hairline: rgba(238, 240, 245, 0.09);
   --hairline-strong: rgba(238, 240, 245, 0.18);
-  --accent-rgb: 52 211 153;
-  --accent: #34d399;
-  --accent-text: #6ee7b7;
-  --accent-ink: #04231a;
-  --focus: #34d399;
+  --accent-rgb: 224 164 88;
+  --accent: #e0a458;
+  --accent-text: #f0c987;
+  --accent-ink: #1a1305;
+  --focus: #f0c987;
   --panel-rgb: 17 20 27;
   --bg-deep-rgb: 7 9 13;
   --bubble-cool: 104 138 184;
@@ -44,11 +44,11 @@
   --ink-faint: #6b7285;
   --hairline: rgba(20, 23, 31, 0.1);
   --hairline-strong: rgba(20, 23, 31, 0.18);
-  --accent-rgb: 5 150 105;
-  --accent: #059669;
-  --accent-text: #047857;
-  --accent-ink: #f0fdf7;
-  --focus: #047857;
+  --accent-rgb: 166 116 20;
+  --accent: #a67414;
+  --accent-text: #8a5f0e;
+  --accent-ink: #fffdf6;
+  --focus: #8a5f0e;
   --panel-rgb: 251 251 252;
   --bg-deep-rgb: 231 234 239;
   --bubble-cool: 88 118 162;

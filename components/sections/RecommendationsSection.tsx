@@ -1,6 +1,10 @@
-import { recommendations } from "@/data/content";
+"use client";
+
+import { useContent } from "@/data/i18n";
 
 export function RecommendationsSection() {
+  const { recommendations } = useContent();
+
   return (
     <ul className="grid gap-4 lg:grid-cols-2">
       {recommendations.map((rec, index) => (

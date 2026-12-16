@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { skillGroups } from "@/data/content";
+import { useContent, useUi } from "@/data/i18n";
 import {
   ChevronDownIcon,
   CloudIcon,
@@ -20,6 +20,8 @@ const groupIcons = {
 };
 
 export function SkillsSection() {
+  const { skillGroups } = useContent();
+  const t = useUi().skills;
   const panelBase = useId();
   // Every group starts collapsed; the visitor opens what they want to read.
   const [open, setOpen] = useState<string[]>([]);
@@ -46,7 +48,7 @@ export function SkillsSection() {
           onClick={toggleAll}
           className="shrink-0 rounded-control border border-hairline px-3 py-1 text-[12px] text-ink-secondary transition-colors duration-150 hover:border-hairline-strong hover:text-ink-primary"
         >
-          {allOpen ? "Collapse all" : "Expand all"}
+          {allOpen ? t.collapseAll : t.expandAll}
         </button>
       </div>
 

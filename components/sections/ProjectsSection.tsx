@@ -1,7 +1,11 @@
-import { projects } from "@/data/content";
+"use client";
+
+import { useContent } from "@/data/i18n";
 import { ArrowUpRightIcon } from "@/components/icons";
 
 export function ProjectsSection() {
+  const { projects } = useContent();
+
   return (
     <div className="border-y border-hairline">
       {projects.map((project, index) => {

@@ -10,21 +10,25 @@ import {
   type WheelEvent,
 } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { profile, recommendations } from "@/data/content";
+import { useContent, useUi } from "@/data/i18n";
+import { useLanguage, type Lang } from "./LanguageProvider";
 import { ChevronDownIcon } from "./icons";
 
 /** Each state holds for this long before the next one appears. */
-type Phase = "name" | "first" | "second" | "skills";
+type Phase = "language" | "name" | "first" | "second" | "skills";
 
 const HOLD_MS: Record<Phase, number> = {
+  // The language gate waits for a choice; it never advances on a timer.
+  language: 0,
   name: 5000,
   first: 15000,
   second: 15000,
   skills: 8000,
 };
 
-/** Name once, then recommendations and a skills snapshot loop. */
+/** Language choice, then the name once, then a recommendation/skills loop. */
 const NEXT_PHASE: Record<Phase, Phase> = {
+  language: "name",
   name: "first",
   first: "second",
   second: "skills",
@@ -148,8 +152,11 @@ const keyTools = [
  */
 export function IntroOverlay() {
   const reducedMotion = useReducedMotion();
+  const t = useUi();
+  const { lang, setLang } = useLanguage();
+  const { profile, recommendations } = useContent();
   const [visible, setVisible] = useState(true);
-  const [phase, setPhase] = useState<Phase>("name");
+  const [phase, setPhase] = useState<Phase>("language");
   const touchStartY = useRef<number | null>(null);
   const finished = useRef(false);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -185,7 +192,7 @@ export function IntroOverlay() {
   const prevPhase = useRef<Phase | null>(null);
 
   useEffect(() => {
-    if (!visible) return;
+    if (!visible || phase === "language") return;
     const exitMs = reducedMotion
       ? 0
       : prevPhase.current === "name"
@@ -208,11 +215,24 @@ export function IntroOverlay() {
         dismiss();
         return;
       }
-      // The intro has exactly one control, so keep Tab on it instead of
-      // letting focus leak into the page underneath.
+      // The language gate adds two more controls. Keep Tab cycling inside
+      // the dialog instead of letting focus leak into the page underneath.
       if (event.key === "Tab") {
         event.preventDefault();
-        cueRef.current?.focus();
+        const buttons = Array.from(
+          dialogRef.current?.querySelectorAll<HTMLButtonElement>("button") ?? [],
+        );
+        if (buttons.length === 0) return;
+        const current = buttons.indexOf(document.activeElement as HTMLButtonElement);
+        const next =
+          current === -1
+            ? event.shiftKey
+              ? buttons.length - 1
+              : 0
+            : event.shiftKey
+              ? (current - 1 + buttons.length) % buttons.length
+              : (current + 1) % buttons.length;
+        buttons[next]?.focus();
         return;
       }
       if (event.key === "ArrowDown" || event.key === "PageDown" || event.key === " ") {
@@ -289,7 +309,7 @@ export function IntroOverlay() {
           ref={dialogRef}
           role="dialog"
           aria-modal="true"
-          aria-label="Introduction"
+          aria-label={t.intro.ariaLabel}
           tabIndex={-1}
           style={{ outline: "none" }}
           onWheel={onWheel}
@@ -305,7 +325,39 @@ export function IntroOverlay() {
         >
           <div aria-live="polite" className="w-full max-w-[min(94vw,980px)] text-center">
             <AnimatePresence mode="wait">
-              {phase === "name" ? (
+              {phase === "language" ? (
+                <motion.div key="language" {...swap} className="flex flex-col items-center">
+                  <p className="font-mono text-[11px] tracking-[0.06em] text-ink-faint">
+                    {t.intro.chooseLanguage}
+                  </p>
+                  <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                    {(["en", "fr"] as Lang[]).map((code) => (
+                      <button
+                        key={code}
+                        type="button"
+                        aria-pressed={lang === code}
+                        onClick={() => {
+                          setLang(code);
+                          setPhase("name");
+                        }}
+                        className={`flex min-w-[150px] items-center gap-3 rounded-card border bg-surface px-5 py-4 text-left transition-colors duration-150 ${
+                          lang === code
+                            ? "border-hairline-strong"
+                            : "border-hairline hover:border-hairline-strong"
+                        }`}
+                      >
+                        <span className="font-mono text-[13px] text-accent-text">
+                          {code.toUpperCase()}
+                        </span>
+                        <span className="text-[14px] font-medium text-ink-primary">
+                          {code === "en" ? t.intro.english : t.intro.french}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                  <div aria-hidden="true" className="mx-auto mt-6 h-px w-10 bg-accent" />
+                </motion.div>
+              ) : phase === "name" ? (
                 <motion.div key="name" {...nameSwap}>
                   <h2
                     aria-label={profile.name}
@@ -353,10 +405,10 @@ export function IntroOverlay() {
                 </motion.div>
               ) : phase === "skills" ? (
                 <motion.div key="skills" {...swap} className="flex flex-col items-center">
-                  <p className="font-mono text-[11px] text-ink-faint">Core tools</p>
+                  <p className="font-mono text-[11px] text-ink-faint">{t.intro.coreTools}</p>
                   <motion.ul
                     className="mt-8 flex flex-wrap items-center justify-center gap-5 sm:gap-7"
-                    aria-label="Core tools"
+                    aria-label={t.intro.coreTools}
                     initial={reducedMotion ? false : "hidden"}
                     animate="show"
                     variants={{
@@ -396,7 +448,9 @@ export function IntroOverlay() {
                 </motion.div>
               ) : (
                 <motion.div key={phase} {...swap}>
-                  <p className="font-mono text-[11px] text-ink-faint">Recommendation</p>
+                  <p className="font-mono text-[11px] text-ink-faint">
+                    {t.intro.recommendation}
+                  </p>
                   <FadeQuote
                     text={recommendation?.comment ?? ""}
                     reduced={Boolean(reducedMotion)}
@@ -425,10 +479,10 @@ export function IntroOverlay() {
             ref={cueRef}
             type="button"
             onClick={dismiss}
-            aria-label="Scroll down to enter the portfolio"
+            aria-label={t.intro.enterPortfolio}
             className="absolute bottom-7 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 rounded-control px-3 py-2 text-ink-faint transition-colors duration-150 hover:text-ink-primary"
           >
-            <span className="font-mono text-[11px]">Scroll down</span>
+            <span className="font-mono text-[11px]">{t.intro.scrollDown}</span>
             <motion.span
               aria-hidden="true"
               animate={reducedMotion ? undefined : { y: [0, 5, 0] }}

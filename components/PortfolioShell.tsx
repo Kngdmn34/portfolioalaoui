@@ -3,23 +3,16 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState, type ReactNode } from "react";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { LanguageToggle } from "@/components/LanguageToggle";
 import { BackgroundBubbles } from "@/components/BackgroundBubbles";
 import { DesktopTabNav, MobileTabBar, TABS, type TabId } from "@/components/TabNav";
 import { MapPinIcon } from "@/components/icons";
+import { useUi } from "@/data/i18n";
 
 const IntroOverlay = dynamic(
   () => import("@/components/IntroOverlay").then((m) => m.IntroOverlay),
   { ssr: false },
 );
-
-const CAPTIONS: Record<TabId, string> = {
-  about: "Profile, contact and background",
-  skills: "Principal services and tools",
-  experience: "Work history",
-  projects: "Selected work",
-  blog: "Field notes",
-  recommendations: "Words from colleagues",
-};
 
 function tabFromHash(hash: string): TabId | null {
   const id = hash.replace("#", "");
@@ -35,6 +28,7 @@ type Props = {
 
 export function PortfolioShell({ name, role, location, panels }: Props) {
   const [active, setActive] = useState<TabId>("about");
+  const t = useUi();
 
   // Deep links: /#projects (or any tab id) opens that tab on load and on
   // back/forward. The hash is the tab's real id, so in-page links work too.
@@ -87,6 +81,7 @@ export function PortfolioShell({ name, role, location, panels }: Props) {
               <MapPinIcon className="h-4 w-4 text-ink-faint" />
               {location}
             </p>
+            <LanguageToggle />
             <ThemeToggle />
           </div>
         </header>
@@ -109,11 +104,11 @@ export function PortfolioShell({ name, role, location, panels }: Props) {
                   {String(TABS.length).padStart(2, "0")}
                 </p>
                 <h1 className="text-[24px] font-medium tracking-[-0.015em] text-ink-primary sm:text-[28px]">
-                  {activeTab.label}
+                  {t.tabs[activeTab.id]}
                 </h1>
               </div>
               <p className="mt-1.5 text-[13px] text-ink-secondary">
-                {CAPTIONS[active]}
+                {t.captions[active]}
               </p>
             </div>
 
@@ -124,7 +119,7 @@ export function PortfolioShell({ name, role, location, panels }: Props) {
                   key={tab.id}
                   id={`panel-${tab.id}`}
                   role="tabpanel"
-                  aria-label={tab.label}
+                  aria-label={t.tabs[tab.id]}
                   tabIndex={isActive ? 0 : -1}
                   hidden={!isActive}
                   className={`content-scroll min-h-0 flex-1 overflow-y-auto px-5 pb-24 pt-5 sm:px-7 md:pb-8 ${

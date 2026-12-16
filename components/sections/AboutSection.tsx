@@ -1,4 +1,6 @@
-import { certifications, profile } from "@/data/content";
+"use client";
+
+import { useContent, useUi } from "@/data/i18n";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
 import {
   ArrowUpRightIcon,
@@ -18,6 +20,8 @@ const linkIcons = {
 };
 
 export function AboutSection() {
+  const { profile, certifications } = useContent();
+  const t = useUi().about;
   const email = profile.links.find((link) => link.icon === "mail")?.href.replace("mailto:", "") ?? "";
   const initials = profile.name
     .split(" ")
@@ -34,7 +38,7 @@ export function AboutSection() {
           <div className="p-5 sm:p-6">
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0">
-                <p className="font-mono text-[11px] text-ink-faint">Access badge</p>
+                <p className="font-mono text-[11px] text-ink-faint">{t.accessBadge}</p>
                 <h2 className="mt-3 text-[18px] font-medium leading-tight text-ink-primary">
                   {profile.name}
                 </h2>
@@ -50,24 +54,24 @@ export function AboutSection() {
 
             <dl className="mt-5 space-y-1.5 border-t border-hairline pt-4">
               <div className="grid grid-cols-[52px_1fr] gap-3">
-                <dt className="font-mono text-[11px] leading-5 text-ink-faint">ID</dt>
+                <dt className="font-mono text-[11px] leading-5 text-ink-faint">{t.id}</dt>
                 <dd className="font-mono text-[11px] leading-5 text-ink-secondary">AHA-2026</dd>
               </div>
               <div className="grid grid-cols-[52px_1fr] gap-3">
-                <dt className="font-mono text-[11px] leading-5 text-ink-faint">Scope</dt>
+                <dt className="font-mono text-[11px] leading-5 text-ink-faint">{t.scope}</dt>
                 <dd className="font-mono text-[11px] leading-5 text-ink-secondary">
-                  Intune · Entra ID · AWS
+                  {t.scopeValue}
                 </dd>
               </div>
               <div className="grid grid-cols-[52px_1fr] gap-3">
-                <dt className="font-mono text-[11px] leading-5 text-ink-faint">Breadth</dt>
+                <dt className="font-mono text-[11px] leading-5 text-ink-faint">{t.breadth}</dt>
                 <dd className="font-mono text-[11px] leading-5 text-ink-secondary">
-                  Cloud · DevOps · Automation
+                  {t.breadthValue}
                 </dd>
               </div>
               {profile.availability && (
                 <div className="grid grid-cols-[52px_1fr] gap-3">
-                  <dt className="font-mono text-[11px] leading-5 text-ink-faint">Status</dt>
+                  <dt className="font-mono text-[11px] leading-5 text-ink-faint">{t.status}</dt>
                   <dd className="flex items-center gap-1.5 text-[12px] leading-5 text-ink-secondary">
                     <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
                     {profile.availability}
@@ -88,7 +92,7 @@ export function AboutSection() {
       <div className="space-y-8">
         <section aria-labelledby="contact-heading">
           <h2 id="contact-heading" className="text-[13px] font-medium text-ink-primary">
-            Contact
+            {t.contact}
           </h2>
           <ul className="mt-3 border-t border-hairline">
             {profile.links.map((link) => {
@@ -126,7 +130,7 @@ export function AboutSection() {
               id="certifications-heading"
               className="text-[13px] font-medium text-ink-primary"
             >
-              Certifications
+              {t.certifications}
             </h2>
             <ul className="mt-3 border-t border-hairline">
               {certifications.map((certification) => (

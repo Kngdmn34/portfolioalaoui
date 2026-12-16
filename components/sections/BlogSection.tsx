@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useId, useState } from "react";
-import { blogPosts } from "@/data/posts";
+import { usePosts, useUi } from "@/data/i18n";
 import { ChevronDownIcon } from "@/components/icons";
 
 /**
@@ -29,6 +29,8 @@ function markedParagraph(text: string) {
 }
 
 export function BlogSection() {
+  const blogPosts = usePosts();
+  const t = useUi().blog;
   const panelBase = useId();
   const [open, setOpen] = useState<string[]>([]);
 
@@ -103,7 +105,7 @@ export function BlogSection() {
                         href={`/blog/${post.slug}`}
                         className="font-mono text-[10px] tracking-[0.04em] text-ink-faint underline decoration-hairline underline-offset-4 transition-colors duration-150 hover:text-ink-primary"
                       >
-                        Open post page
+                        {t.openPost}
                       </Link>
                     </p>
                   </div>
