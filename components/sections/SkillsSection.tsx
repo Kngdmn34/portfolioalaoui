@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useState } from "react";
 import { useContent, useUi } from "@/data/i18n";
 import {
   ChevronDownIcon,
@@ -22,7 +22,9 @@ const groupIcons = {
 export function SkillsSection() {
   const { skillGroups } = useContent();
   const t = useUi().skills;
-  const panelBase = useId();
+  // Static prefix: this section is rendered once, so a literal ID stays
+  // identical on the server and during hydration (useId does not).
+  const panelBase = "skills-group";
   // Every group starts collapsed; the visitor opens what they want to read.
   const [open, setOpen] = useState<string[]>([]);
 

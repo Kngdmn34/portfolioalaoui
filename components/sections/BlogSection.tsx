@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState } from "react";
+import { useState } from "react";
 import { usePosts, useUi } from "@/data/i18n";
 import { ChevronDownIcon } from "@/components/icons";
 
@@ -31,7 +31,8 @@ function markedParagraph(text: string) {
 export function BlogSection() {
   const blogPosts = usePosts();
   const t = useUi().blog;
-  const panelBase = useId();
+  // Static prefix keeps aria IDs identical on the server and in the browser.
+  const panelBase = "blog-post";
   const [open, setOpen] = useState<string[]>([]);
 
   const togglePost = (slug: string) => {
