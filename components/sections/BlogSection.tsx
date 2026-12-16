@@ -31,7 +31,7 @@ function markedParagraph(text: string) {
 export function BlogSection() {
   const blogPosts = usePosts();
   const t = useUi().blog;
-  // Static prefix keeps aria IDs identical on the server and in the browser.
+  
   const panelBase = "blog-post";
   const [open, setOpen] = useState<string[]>([]);
 
@@ -101,14 +101,7 @@ export function BlogSection() {
                         {markedParagraph(paragraph)}
                       </p>
                     ))}
-                    <p className="pt-2">
-                      <Link
-                        href={`/blog/${post.slug}`}
-                        className="font-mono text-[10px] tracking-[0.04em] text-ink-faint underline decoration-hairline underline-offset-4 transition-colors duration-150 hover:text-ink-primary"
-                      >
-                        {t.openPost}
-                      </Link>
-                    </p>
+                    
                   </div>
                 </div>
               </div>
