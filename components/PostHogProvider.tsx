@@ -19,12 +19,18 @@ function initPostHog(): Promise<void> {
       ui_host: "https://us.posthog.com",
       person_profiles: "identified_only",
       capture_pageview: false, // captured manually on route change
-      capture_pageleave: true,
-      autocapture: true,
+      capture_pageleave: true, // required for heatmap scrollmaps
+      autocapture: true, // required for clickmaps
       // Privacy-friendly defaults for a personal portfolio (no tracking cookies).
       persistence: "memory",
-      disable_session_recording: true,
       respect_dnt: true,
+      // Session replay + heatmaps.
+      disable_session_recording: false,
+      capture_heatmaps: true,
+      capture_dead_clicks: true,
+      session_recording: {
+        maskAllInputs: true,
+      },
     });
     (posthog as unknown as { __lo_portfolio_init?: boolean }).__lo_portfolio_init = true;
   });
