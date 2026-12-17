@@ -1,7 +1,6 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import posthog from "posthog-js";
 import { useEffect, useState, type ReactNode } from "react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { LanguageToggle } from "@/components/LanguageToggle";
@@ -50,7 +49,9 @@ export function PortfolioShell({ name, role, location, panels }: Props) {
       window.history.replaceState(null, "", hash);
     }
     if (process.env.NEXT_PUBLIC_POSTHOG_KEY) {
-      posthog.capture("tab_selected", { tab: id });
+      void import("posthog-js").then(({ default: posthog }) => {
+        posthog.capture("tab_selected", { tab: id });
+      });
     }
   };
 

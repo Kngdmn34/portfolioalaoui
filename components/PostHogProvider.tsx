@@ -1,7 +1,5 @@
 ﻿"use client";
 
-import posthog from "posthog-js";
-import { PostHogProvider as PHProvider, usePostHog } from "posthog-js/react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useEffect } from "react";
 
@@ -9,47 +7,66 @@ const POSTHOG_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY;
 const POSTHOG_HOST =
   process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com";
 
-if (typeof window !== "undefined" && POSTHOG_KEY) {
-  posthog.init(POSTHOG_KEY, {
-    api_host: POSTHOG_HOST,
-    ui_host: "https://us.posthog.com",
-    person_profiles: "identified_only",
-    capture_pageview: false, // captured manually on route change
-    capture_pageleave: true,
-    autocapture: true,
-    // Privacy-friendly defaults for a personal portfolio (no tracking cookies).
-    persistence: "memory",
-    disable_session_recording: true,
-    respect_dnt: true,
+let initPromise: Promise<void> | null = null;
+
+function initPostHog(): Promise<void> {
+  if (!POSTHOG_KEY || typeof window === "undefined") return Promise.resolve();
+  if (initPromise) return initPromise;
+  initPromise = import("posthog-js").then(({ default: posthog }) => {
+    if ((posthog as unknown as { __lo_portfolio_init?: boolean }).__lo_portfolio_init) return;
+    posthog.init(POSTHOG_KEY, {
+      api_host: POSTHOG_HOST,
+      ui_host: "https://us.posthog.com",
+      person_profiles: "identified_only",
+      capture_pageview: false, // captured manually on route change
+      capture_pageleave: true,
+      autocapture: true,
+      // Privacy-friendly defaults for a personal portfolio (no tracking cookies).
+      persistence: "memory",
+      disable_session_recording: true,
+      respect_dnt: true,
+    });
+    (posthog as unknown as { __lo_portfolio_init?: boolean }).__lo_portfolio_init = true;
   });
+  return initPromise;
 }
 
 function PostHogPageView() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const ph = usePostHog();
 
   useEffect(() => {
-    if (!pathname || !ph) return;
-    const search = searchParams.toString();
-    const url = window.origin + pathname + (search ? `?${search}` : "");
-    ph.capture("$pageview", { $current_url: url });
-  }, [pathname, searchParams, ph]);
+    if (!POSTHOG_KEY || !pathname) return;
+    initPostHog().then(async () => {
+      const { default: posthog } = await import("posthog-js");
+      const search = searchParams.toString();
+      const url = window.origin + pathname + (search ? `?${search}` : "");
+      posthog.capture("$pageview", { $current_url: url });
+    });
+  }, [pathname, searchParams]);
 
   return null;
 }
 
+/**
+ * Loads PostHog on the client only. No SSR markup changes, so hydration stays
+ * stable. When NEXT_PUBLIC_POSTHOG_KEY is unset, this is a no-op.
+ */
 export function PostHogProvider({ children }: { children: React.ReactNode }) {
+  useEffect(() => {
+    void initPostHog();
+  }, []);
+
   if (!POSTHOG_KEY) {
     return <>{children}</>;
   }
 
   return (
-    <PHProvider client={posthog}>
+    <>
       <Suspense fallback={null}>
         <PostHogPageView />
       </Suspense>
       {children}
-    </PHProvider>
+    </>
   );
 }
