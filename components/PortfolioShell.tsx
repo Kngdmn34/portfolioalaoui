@@ -1,18 +1,13 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useEffect, useState, type ReactNode } from "react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { BackgroundBubbles } from "@/components/BackgroundBubbles";
+import { IntroOverlay } from "@/components/IntroOverlay";
 import { DesktopTabNav, MobileTabBar, TABS, type TabId } from "@/components/TabNav";
 import { MapPinIcon } from "@/components/icons";
 import { useUi } from "@/data/i18n";
-
-const IntroOverlay = dynamic(
-  () => import("@/components/IntroOverlay").then((m) => m.IntroOverlay),
-  { ssr: false },
-);
 
 function tabFromHash(hash: string): TabId | null {
   const id = hash.replace("#", "");

@@ -1,7 +1,7 @@
 ﻿"use client";
 
-import { usePathname, useSearchParams } from "next/navigation";
-import { Suspense, useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 
 const POSTHOG_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY;
 const POSTHOG_HOST =
@@ -39,17 +39,18 @@ function initPostHog(): Promise<void> {
 
 function PostHogPageView() {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
 
   useEffect(() => {
     if (!POSTHOG_KEY || !pathname) return;
     initPostHog().then(async () => {
       const { default: posthog } = await import("posthog-js");
-      const search = searchParams.toString();
-      const url = window.origin + pathname + (search ? `?${search}` : "");
+      // Read the query string at capture time. useSearchParams would force
+      // this static layout into a client-side-rendering bailout on every page.
+      const search = window.location.search;
+      const url = window.origin + pathname + search;
       posthog.capture("$pageview", { $current_url: url });
     });
-  }, [pathname, searchParams]);
+  }, [pathname]);
 
   return null;
 }
@@ -63,15 +64,9 @@ export function PostHogProvider({ children }: { children: React.ReactNode }) {
     void initPostHog();
   }, []);
 
-  if (!POSTHOG_KEY) {
-    return <>{children}</>;
-  }
-
   return (
     <>
-      <Suspense fallback={null}>
-        <PostHogPageView />
-      </Suspense>
+      {POSTHOG_KEY ? <PostHogPageView /> : null}
       {children}
     </>
   );

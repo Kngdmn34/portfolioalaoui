@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { PostHogProvider } from "@/components/PostHogProvider";
@@ -88,56 +89,40 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      // The inline script below adds the theme class before hydration.
+      // The pre-paint theme script adds a class before hydration.
       suppressHydrationWarning
       className={`${plexSans.variable} ${plexMono.variable}`}
     >
-      <head>
-        <script
-          // Netlify inserts an HTML comment as the first head child. React
-          // hydrates the document root and treats that extra node as a
-          // mismatch, which aborts hydration on production. Remove it before
-          // any client chunk loads; this script is part of our own tree, so
-          // React expects to find it here.
-          dangerouslySetInnerHTML={{
-            __html: `(function(){var n=document.head.firstChild;while(n){if(n.nodeType===8&&n.nodeValue&&n.nodeValue.indexOf('hosted on Netlify')!==-1){n.parentNode.removeChild(n);break;}n=n.nextSibling;}})();`,
-          }}
-        />
-        <script
-          // Sets the theme class before first paint so there's no flash of
-          // the wrong theme. Reads a saved choice, falling back to the
-          // system preference.
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var s=localStorage.getItem('theme');var t=s==='light'||s==='dark'?s:(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');if(t==='light')document.documentElement.classList.add('light');}catch(e){}})();`,
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Person",
-              name: "Anass Harma Alaoui",
-              url: siteUrl,
-              jobTitle: "Cloud Security Engineer",
-              description: siteDescription,
-              email: "mailto:anassdrake@gmail.com",
-              sameAs: [
-                "https://github.com/kngdmn34",
-                "https://linkedin.com/in/harmaalaouianass",
-              ],
-              knowsAbout: [
-                "Microsoft 365",
-                "Microsoft Intune",
-                "Microsoft Entra ID",
-                "Zero Trust",
-                "AWS Security",
-              ],
-            }),
-          }}
-        />
-      </head>
       <body>
+        <Script id="theme-init" strategy="beforeInteractive">
+          {`(function(){try{var s=localStorage.getItem('theme');var t=s==='light'||s==='dark'?s:(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');if(t==='light')document.documentElement.classList.add('light');}catch(e){}})();`}
+        </Script>
+        <Script
+          id="person-schema"
+          type="application/ld+json"
+          strategy="beforeInteractive"
+        >
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Person",
+            name: "Anass Harma Alaoui",
+            url: siteUrl,
+            jobTitle: "Cloud Security Engineer",
+            description: siteDescription,
+            email: "mailto:anassdrake@gmail.com",
+            sameAs: [
+              "https://github.com/kngdmn34",
+              "https://linkedin.com/in/harmaalaouianass",
+            ],
+            knowsAbout: [
+              "Microsoft 365",
+              "Microsoft Intune",
+              "Microsoft Entra ID",
+              "Zero Trust",
+              "AWS Security",
+            ],
+          })}
+        </Script>
         <PostHogProvider>
           <LanguageProvider>{children}</LanguageProvider>
         </PostHogProvider>
